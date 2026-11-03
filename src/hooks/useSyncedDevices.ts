@@ -70,11 +70,23 @@ export function useSyncedDevices() {
   const refresh = useCallback(async () => {
     setLoading(true);
     const [devRes, stateRes] = await Promise.all([
-      supabase
-        .from('devices')
-        .select('*')
-        .order('manufacturer', { ascending: true })
-        .order('name', { ascending: true }),
+      (async () => {
+        const all: SyncedDevice[] = [];
+        const pageSize = 500;
+        for (let offset = 0; ; offset += pageSize) {
+          const result = await supabase
+            .from('devices')
+            .select('*')
+            .order('manufacturer', { ascending: true })
+            .order('name', { ascending: true })
+            .order('id', { ascending: true })
+            .range(offset, offset + pageSize - 1);
+          if (result.error) return { data: null, error: result.error };
+          const page = (result.data ?? []) as unknown as SyncedDevice[];
+          all.push(...page);
+          if (page.length < pageSize) return { data: all, error: null };
+        }
+      })(),
       supabase
         .from('sync_state')
         .select('*')

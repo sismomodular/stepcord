@@ -1,0 +1,1 @@
+Load synced device profiles in ordered pages rather than a single request, so database response limits never truncate the catalogue.
