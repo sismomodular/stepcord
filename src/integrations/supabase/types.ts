@@ -31,6 +31,7 @@ export type Database = {
           updated_at: string
           voltage: number | null
         }
+        ComputedFields: never
         Insert: {
           connector?: string | null
           connector_type?: string | null
@@ -76,6 +77,7 @@ export type Database = {
           updated_at: string
           voltage: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current?: number | null
@@ -108,6 +110,7 @@ export type Database = {
           status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
